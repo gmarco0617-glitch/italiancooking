@@ -96,7 +96,6 @@
           <div class="pedestal" aria-hidden="true"></div>
           <model-viewer id="heroMv" class="hero-mv" src="models/powerking.glb" alt="Modello 3D del forno PowerKing a due camere. Trascinalo o usa le frecce per ruotarlo." camera-controls disable-zoom disable-pan touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg" camera-orbit="28deg 76deg auto" min-camera-orbit="auto 55deg auto" max-camera-orbit="auto 92deg 10m" shadow-intensity="1.1" shadow-softness=".9" exposure="1" environment-image="neutral" tone-mapping="commerce" interaction-prompt="none" loading="eager">
             <div slot="progress-bar"></div>
-            <img slot="poster" class="mv-poster" src="img/powerking.webp" width="811" height="709" alt="" fetchpriority="low">
           </model-viewer>
         </div>
         <div class="picker" role="group" aria-label="Scegli il modello">
@@ -388,6 +387,7 @@
 </div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script type="module" src="js/esploso.js"></script>
 <script src="js/main.js" defer></script>
 <script src="js/menu.js" defer></script>

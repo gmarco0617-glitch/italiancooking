@@ -91,7 +91,7 @@ function init() {
       shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(g), transparent: true, depthWrite: false }));
       shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
 
-      ready = true; fit(); render();
+      ready = true; fit(); render(); stage.classList.add("ex-ready");
       if (visible && !auto) { auto = true; setTimeout(() => play(1), 300); }
     } catch (err) {
       failed = true; stage.classList.add("ex-fail");

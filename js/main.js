@@ -20,8 +20,6 @@
 
   /* librerie e media pesanti solo dopo che la pagina è visibile (sul telefono fa la differenza) */
   const afterLoad = (fn, idle) => { const go = () => (idle && "requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 0)); document.readyState === "complete" ? go() : addEventListener("load", go, { once: true }); };
-  const loadMV = () => { if (customElements.get("model-viewer") || document.querySelector("script[data-mv]")) return; const s = document.createElement("script"); s.type = "module"; s.dataset.mv = ""; s.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"; document.head.appendChild(s); };
-  afterLoad(loadMV);
 
   /* forno 3D dell'hero: i modelli CAD veri del cliente in <model-viewer> */
   const heroMv = $("#heroMv");
