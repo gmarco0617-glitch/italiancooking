@@ -19,6 +19,7 @@ Sito statico senza build: HTML, CSS e JS puri.
 - `models/*.glb` (web e Android) e `models/*.usdz` (iPhone Quick Look): i modelli CAD veri di Antonio (WhatsApp, 7/12/2026), in metri, Y in alto. GLB compressi con `gltf-transform optimize --compress draco --texture-compress webp --texture-size 1024 --simplify false --instance false` (con `--instance` model-viewer inquadra male; meshopt non va perché model-viewer 3.5 non carica il decoder). USDZ fatti con `USDZExporter` di three.js dai GLB originali dopo dedup, weld, simplify 0.5 e texture a 1024. Sorgenti e script in `~/Developer/italiancooking-sorgenti` (non nel repo)
 - `video/hero-laboratorio.mp4` – video del laboratorio girato a WhatsApp (832×464, 0–63 s, senza audio, 3,5 MB), poster `img/hero-video-poster.webp`; va sostituito con l'originale in alta qualità appena arriva
 - `_headers` (Netlify) e `vercel.json` – content-type corretti per `.glb` e `.usdz`
+- `homeking.html`, `powerking.html`, `powerking-max.html` – pagine prodotto (richiesta di Antonio nel vocale del 9/12/2026): forno 3D con realtà aumentata, dati chiave, caratteristiche, scheda tecnica, per chi è, galleria, video del laboratorio, confronto modelli, FAQ, prova privata. **Non modificarle a mano**: si rigenerano con `python3 genera-pagine.py` in `~/Developer/italiancooking-sorgenti` (dati e testi sono lì). Script `js/prodotto.js` (menu, cookie con la stessa chiave `ic_consent` della home, AR, video). I pulsanti "Prenota" portano a `index.html?modello=<nome>#prova`, che preseleziona il modello nel modulo. Struttura presa dalle pagine dei concorrenti indicati da Antonio nel questionario: Stima, Eurochef, Effeuno
 - `privacy.html`, `termini.html`, `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.svg`, `og-image.jpg`
 - Realtà aumentata: `<model-viewer>` 3.5.0 da jsDelivr, con `ios-src` per gli USDZ; il pulsante `#arBtn` è fuori dal viewer
 
@@ -33,6 +34,9 @@ Includere sempre: privacy, termini, CTA chiara, FAQ, robots.txt, sitemap.xml, 40
 - Cappa con filtro a carboni attivi (niente canna fumaria), Safe Touch brevettato, due resistenze per camera (cielo e platea)
 
 ## Da fare
+
+- Pagine prodotto: chiedere ad Antonio peso di ogni modello e se vuole una scheda tecnica PDF da scaricare; poi aggiungerli in `genera-pagine.py`
+- Il titolo dell'hero ora è "550 °C" in cifre, come chiesto da Antonio
 
 - Far confermare ad Antonio a cosa serve la ventola (scheda 9 della vista esplosa: per ora il testo dice solo dov'è e cita il termostato di sicurezza) e che il filtro a carboni sia la striscia nel portafiltro
 - Provare la realtà aumentata su un iPhone vero (USDZ generati, non ancora testati su dispositivo)

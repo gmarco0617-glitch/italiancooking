@@ -21,9 +21,9 @@
   /* forno 3D dell'hero: i modelli CAD veri del cliente in <model-viewer> */
   const heroMv = $("#heroMv");
   const M = {
-    1: { src: "models/homeking.glb", label: "59 × 48 × 30 cm · 1 camera · 2,8 kW max", name: "HomeKing a una camera" },
-    2: { src: "models/powerking.glb", label: "59 × 48 × 53 cm · 2 camere indipendenti · 3,3 kW max", name: "PowerKing a due camere" },
-    3: { src: "models/powerking-max.glb", label: "59 × 48 × 76 cm · 3 camere indipendenti · 4,95 kW max", name: "PowerKing MAX a tre camere" }
+    1: { page: "homeking.html", short: "HomeKing", src: "models/homeking.glb", label: "59 × 48 × 30 cm · 1 camera · 2,8 kW max", name: "HomeKing a una camera" },
+    2: { page: "powerking.html", short: "PowerKing", src: "models/powerking.glb", label: "59 × 48 × 53 cm · 2 camere indipendenti · 3,3 kW max", name: "PowerKing a due camere" },
+    3: { page: "powerking-max.html", short: "PowerKing MAX", src: "models/powerking-max.glb", label: "59 × 48 × 76 cm · 3 camere indipendenti · 4,95 kW max", name: "PowerKing MAX a tre camere" }
   };
   let cur = 2;
   if (reduce) heroMv.removeAttribute("auto-rotate");
@@ -45,6 +45,7 @@
       heroMv.setAttribute("src", M[k].src);
       heroMv.setAttribute("alt", `Modello 3D del forno ${M[k].name}. Trascinalo o usa le frecce per ruotarlo.`);
       $("#specline").textContent = M[k].label;
+      const more = $("#heroMore"); more.href = M[k].page; more.textContent = `Scheda completa del ${M[k].short}`;
     }, 250);
     track("view_model_3d", { model: M[k].name });
   }));
@@ -65,6 +66,10 @@
       b.textContent = on ? "Chiudi" : base;
     });
   });
+
+  /* modello scelto da una pagina prodotto: index.html?modello=PowerKing#prova */
+  const qm = new URLSearchParams(location.search).get("modello");
+  if (qm) { const o = [...$("#f-modello").options].find(o => o.text.startsWith(qm + " (")); if (o) $("#f-modello").value = o.text; }
 
   /* model buttons preselect the form */
   $$("a[data-model]").forEach(a => a.addEventListener("click", () => {
