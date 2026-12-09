@@ -210,7 +210,7 @@
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="top solid" id="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Italian CooKing, home"><img src="img/logo-chiaro.png" width="24" height="42" alt="">Italian CooKing</a>
+    <a class="brand" href="index.html" aria-label="Italian CooKing, home"><img src="img/logo-nav.png" width="24" height="42" alt="">Italian CooKing</a>
     <nav class="nav" id="nav" aria-label="Navigazione principale">
       <a href="index.html#calore">Il calore</a>
       <a href="index.html#costruzione">Costruzione</a>
@@ -256,6 +256,7 @@
         <div class="pp-view">
           <model-viewer id="mv" src="models/homeking.glb" ios-src="models/homeking.usdz" alt="Modello 3D del forno HomeKing, in scala reale. Trascinalo per ruotarlo." ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-controls disable-zoom disable-pan touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg" camera-orbit="28deg 76deg auto" max-camera-orbit="auto 92deg 10m" shadow-intensity="1.1" shadow-softness=".9" exposure="1" environment-image="neutral" tone-mapping="commerce" interaction-prompt="none" loading="eager">
             <span slot="ar-button" hidden></span><div slot="progress-bar"></div>
+            <img slot="poster" class="mv-poster" src="img/homeking.webp" width="1296" height="768" alt="">
           </model-viewer>
           <button class="btn btn-ghost ar-btn" type="button" id="arBtn">Vedilo sul tuo bancone</button>
           <p class="ar-desk" id="arDesk" role="status" hidden></p>
@@ -379,7 +380,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="index.html"><img src="img/logo-chiaro.png" width="24" height="42" alt="">Italian CooKing</a>
+        <a class="brand" href="index.html"><img src="img/logo-nav.png" width="24" height="42" alt="">Italian CooKing</a>
         <p>Forni elettrici professionali per pizza, progettati e costruiti a Firenze.</p>
         <p>Italian CooKing di Ricci Antonio · Campi Bisenzio (FI) · P.IVA da inserire</p>
       </div>
@@ -395,7 +396,6 @@
   <div class="prefs" id="ck-prefs"><label><input type="checkbox" checked disabled> Tecnici, sempre attivi</label><label><input type="checkbox" id="ck-an"> Analisi statistiche</label></div>
   <div class="acts"><button class="btn btn-ghost" type="button" id="ck-no">Rifiuta</button><button class="btn btn-ghost" type="button" id="ck-set">Personalizza</button><button class="btn btn-ink" type="button" id="ck-yes">Accetta</button></div>
 </div>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script src="js/prodotto.js" defer></script>
 <script src="js/menu.js" defer></script>
 </body>

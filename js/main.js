@@ -18,6 +18,11 @@
   const onScroll = () => top.classList.toggle("solid", scrollY > 40);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
+  /* librerie e media pesanti solo dopo che la pagina è visibile (sul telefono fa la differenza) */
+  const afterLoad = (fn, idle) => { const go = () => (idle && "requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 0)); document.readyState === "complete" ? go() : addEventListener("load", go, { once: true }); };
+  const loadMV = () => { if (customElements.get("model-viewer") || document.querySelector("script[data-mv]")) return; const s = document.createElement("script"); s.type = "module"; s.dataset.mv = ""; s.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"; document.head.appendChild(s); };
+  afterLoad(loadMV);
+
   /* forno 3D dell'hero: i modelli CAD veri del cliente in <model-viewer> */
   const heroMv = $("#heroMv");
   const M = {
@@ -52,10 +57,12 @@
 
   /* video di sfondo dell'hero: fermo se l'utente riduce le animazioni o se l'hero non si vede */
   const hv = $("#heroVideo");
-  if (hv) {
-    if (reduce) { hv.removeAttribute("autoplay"); hv.pause(); }
-    else new IntersectionObserver(es => { es[0].isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
-  }
+  const conn = navigator.connection || {};
+  if (hv && !reduce && !conn.saveData && !/2g$/.test(conn.effectiveType || "")) afterLoad(() => {
+    hv.src = matchMedia("(max-width: 760px)").matches ? hv.dataset.srcMobile : hv.dataset.src; // sul telefono 0,6 MB invece di 3,5
+    hv.preload = "auto";
+    new IntersectionObserver(es => { es[0].isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
+  }, true);
 
   /* open-door toggle on models */
   $$(".piece .toggle").forEach(b => {
@@ -224,7 +231,7 @@
     btns.forEach(b => b.addEventListener("click", () => {
       btns.forEach(x => x.setAttribute("aria-pressed", x === b));
       mv.setAttribute("poster", b.dataset.poster);
-      if (!customElements.get("model-viewer")) mv.style.backgroundImage = `url(${b.dataset.poster})`;
+      const pi = mv.querySelector(".mv-poster"); if (pi) pi.src = b.dataset.poster;
       mv.setAttribute("src", b.dataset.src);
       mv.setAttribute("ios-src", b.dataset.ios);
       mv.setAttribute("alt", `Modello 3D in scala reale del forno ${b.dataset.name}`);

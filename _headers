@@ -2,3 +2,9 @@
   Content-Type: model/gltf-binary
 /models/*.usdz
   Content-Type: model/vnd.usdz+zip
+/models/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/video/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
