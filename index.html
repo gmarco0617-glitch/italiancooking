@@ -68,7 +68,11 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="h1">
-    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="img/hero-video-poster.webp" disablepictureinpicture>
+        <source src="video/hero-laboratorio.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="hero-num" aria-hidden="true">550°</div>
     <canvas class="embers" id="embers" aria-hidden="true"></canvas>
     <div class="wrap">
@@ -82,9 +86,11 @@
         </div>
       </div>
       <div class="showcase">
-        <div class="stage" id="stage" role="img" aria-label="Modello 3D del forno PowerKing a due camere. Trascina o usa le frecce per ruotarlo." tabindex="0">
+        <div class="stage" id="stage">
           <div class="pedestal" aria-hidden="true"></div>
-          <canvas id="heroCanvas" class="cv3d"></canvas>
+          <model-viewer id="heroMv" class="hero-mv" src="models/powerking.glb" alt="Modello 3D del forno PowerKing a due camere. Trascinalo o usa le frecce per ruotarlo." camera-controls disable-zoom disable-pan touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg" camera-orbit="28deg 76deg auto" min-camera-orbit="auto 55deg auto" max-camera-orbit="auto 92deg 10m" shadow-intensity="1.1" shadow-softness=".9" exposure="1" environment-image="neutral" tone-mapping="commerce" interaction-prompt="none" loading="eager">
+            <div slot="progress-bar"></div>
+          </model-viewer>
         </div>
         <div class="picker" role="group" aria-label="Scegli il modello">
           <button type="button" data-m="1" aria-pressed="false"><b>HomeKing</b>1 camera</button>

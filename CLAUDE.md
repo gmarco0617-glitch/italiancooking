@@ -14,9 +14,10 @@ Sito statico senza build: HTML, CSS e JS puri.
 
 - `index.html` – pagina unica. Sezioni: hero con forno 3D, dati, Safe Touch (550° dentro / 33° fuori), costruzione con vista esplosa 3D, collezione, "Sul bancone" (realtà aumentata), calcolatore consumi, galleria foto, citazione Firenze, FAQ, form "prova privata", footer
 - `css/style.css` – stile luxury: nero caldo, avorio, acciaio; titoli in Sora leggero, testo in Manrope; marchio "Italian CooKing" in Impact (con Anton come ripiego); bottoni a pillola dorati con alone
-- `js/view3d.js` – piccolo motore 3D su canvas 2D, usato da hero e vista esplosa: va bene su iPhone, che non mostrava il 3D fatto in CSS. Le facce con foto sono suddivise in griglia (`sub`) perché non si deformino ruotando
-- `js/main.js` – menu, hero 3D (facciata = foto frontali vere `img/front-1/2/3.webp`), vista esplosa (9 parti con numeri cliccabili, zoom e scheda descrittiva), collezione, calcolatore, galleria, form, cookie e GA4, braci nell'hero, realtà aumentata
-- `models/*.glb` (Android/web) e `models/*.usdz` (iPhone Quick Look): modelli in scala reale 59 × 48 cm, alti 30/53/76 cm. Ora sono scatole semplici con la foto frontale e vanno sostituiti con i file 3D veri del cliente
+- `js/view3d.js` – piccolo motore 3D su canvas 2D, ora usato solo dalla vista esplosa: va bene su iPhone, che non mostrava il 3D fatto in CSS. Le facce con foto sono suddivise in griglia (`sub`) perché non si deformino ruotando
+- `js/main.js` – menu, hero 3D (`<model-viewer id="heroMv">` con i GLB veri, camera allontanata del 22% dopo il caricamento perché non copra il titolo), video di sfondo dell'hero (fermo con riduzione animazioni o fuori schermo), vista esplosa (9 parti con numeri cliccabili, zoom e scheda descrittiva), collezione, calcolatore, galleria, form, cookie e GA4, braci nell'hero, realtà aumentata
+- `models/*.glb` (web e Android) e `models/*.usdz` (iPhone Quick Look): i modelli CAD veri di Antonio (WhatsApp, 7/12/2026), in metri, Y in alto. GLB compressi con `gltf-transform optimize --compress draco --texture-compress webp --texture-size 1024 --simplify false --instance false` (con `--instance` model-viewer inquadra male; meshopt non va perché model-viewer 3.5 non carica il decoder). USDZ fatti con `USDZExporter` di three.js dai GLB originali dopo dedup, weld, simplify 0.5 e texture a 1024. Sorgenti e script in `~/Developer/italiancooking-sorgenti` (non nel repo)
+- `video/hero-laboratorio.mp4` – video del laboratorio girato a WhatsApp (832×464, 0–63 s, senza audio, 3,5 MB), poster `img/hero-video-poster.webp`; va sostituito con l'originale in alta qualità appena arriva
 - `_headers` (Netlify) e `vercel.json` – content-type corretti per `.glb` e `.usdz`
 - `privacy.html`, `termini.html`, `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.svg`, `og-image.jpg`
 - Realtà aumentata: `<model-viewer>` 3.5.0 da jsDelivr, con `ios-src` per gli USDZ; il pulsante `#arBtn` è fuori dal viewer
@@ -33,8 +34,10 @@ Includere sempre: privacy, termini, CTA chiara, FAQ, robots.txt, sitemap.xml, 40
 
 ## Da fare
 
-- Sostituire i modelli 3D con i file veri mandati da Antonio: convertire in GLB e USDZ leggeri; se possibile rifare la vista esplosa con i pezzi veri
-- Usare i suoi video: uno in loop nello sfondo dell'hero, gli altri nella galleria (comprimerli per il web)
+- Rifare la vista esplosa con i pezzi veri dei file CAD (ora usa ancora le scatole di `view3d.js`)
+- Provare la realtà aumentata su un iPhone vero (USDZ generati, non ancora testati su dispositivo)
+- Video dell'hero in alta qualità: chiedere ad Antonio l'originale (come documento o dal Drive del fotografo); altri video nella galleria
+- Modello "HA" (35 cm, con e senza cappa, display digitale): file in `italiancooking-sorgenti/web/ha-*.glb`, chiedere ad Antonio cos'è e se va in collezione
 - Far confermare al cliente: larghezza 59 o 58 cm; consumi (su Instagram dice meno di 1,50 € in 10 ore, ma con 0,125 €/h per camera vengono circa 2,50 €); com'è fatto davvero l'interno
 - Prima del lancio: ID GA4 reale (ora `G-XXXXXXXXXX`), invio del form via email, P.IVA e indirizzo nel footer, revisione di privacy e termini
 - Il repository è pubblico: valutare di renderlo privato

@@ -18,67 +18,43 @@
   const onScroll = () => top.classList.toggle("solid", scrollY > 40);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  /* forno 3D dell'hero, disegnato su canvas con le foto frontali vere */
-  const V = window.View3D;
-  const stage = $("#stage"), cv = $("#heroCanvas");
-  const hs = new V.Scene(cv);
-  const steelTex = V.TEX.steel();
+  /* forno 3D dell'hero: i modelli CAD veri del cliente in <model-viewer> */
+  const heroMv = $("#heroMv");
   const M = {
-    1: { img: V.loadImg("img/front-1.webp"), ar: 1200 / 547, label: "59 × 48 × 30 cm · 1 camera · 2,8 kW max", name: "HomeKing a una camera" },
-    2: { img: V.loadImg("img/front-2.webp"), ar: 848 / 710, label: "59 × 48 × 53 cm · 2 camere indipendenti · 3,3 kW max", name: "PowerKing a due camere" },
-    3: { img: V.loadImg("img/front-3.webp"), ar: 611 / 743, label: "59 × 48 × 76 cm · 3 camere indipendenti · 4,95 kW max", name: "PowerKing MAX a tre camere" }
+    1: { src: "models/homeking.glb", label: "59 × 48 × 30 cm · 1 camera · 2,8 kW max", name: "HomeKing a una camera" },
+    2: { src: "models/powerking.glb", label: "59 × 48 × 53 cm · 2 camere indipendenti · 3,3 kW max", name: "PowerKing a due camere" },
+    3: { src: "models/powerking-max.glb", label: "59 × 48 × 76 cm · 3 camere indipendenti · 4,95 kW max", name: "PowerKing MAX a tre camere" }
   };
-  const W3 = 380, D3 = Math.round(380 * 48 / 59);
-  const hb = { w: W3, h: 318, d: D3, pos: [0, -159, 0], skin: {} };
-  hs.boxes = [hb]; hs.rx = -12; hs.ry = -32; hs.cy = .84;
-  hs.floor = (g, s) => {
-    const p = s.project([0, 0, 0]), r = 300 * s.scale;
-    const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r);
-    gr.addColorStop(0, "rgba(0,0,0,.7)"); gr.addColorStop(1, "rgba(0,0,0,0)");
-    g.save(); g.translate(p[0], p[1]); g.scale(1, .22); g.translate(-p[0], -p[1]);
-    g.fillStyle = gr; g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); g.restore();
-  };
-  let cur = 2, vel = 0, drag = false, lx = 0, ly = 0, idle = 0;
-  function build(k) {
-    const m = M[k]; hb.h = Math.round(W3 / m.ar); hb.pos = [0, -hb.h / 2, 0];
-    hb.skin = { front: { img: m.img, noShade: true, edge: false, sub: 10 }, left: { img: steelTex }, right: { img: steelTex }, top: { img: steelTex }, back: { color: "#6d7176" } };
-    $("#specline").textContent = m.label;
-    stage.setAttribute("aria-label", `Modello 3D del forno ${m.name}. Trascina o usa le frecce per ruotarlo.`);
-    fit();
-  }
-  function fit() { hs.resize(); hs.scale = Math.min(1.1, hs.W * .7 / (W3 * 1.25), hs.H * .78 / (hb.h + 170)); }
-  const render = () => hs.draw();
-  Object.values(M).forEach(m => m.img.addEventListener("load", render));
-  build(cur); render();
-  addEventListener("resize", () => { fit(); render(); });
-  stage.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; vel = 0; });
-  addEventListener("pointermove", e => {
-    if (!drag) return;
-    const dx = e.clientX - lx, dy = e.clientY - ly;
-    hs.ry += dx * .4; hs.rx = Math.max(-35, Math.min(4, hs.rx - dy * .2));
-    vel = dx * .4; lx = e.clientX; ly = e.clientY; idle = 0; render();
+  let cur = 2;
+  if (reduce) heroMv.removeAttribute("auto-rotate");
+  heroMv.addEventListener("load", () => {
+    /* allontana un po' la camera: con l'inquadratura automatica il forno toccava il titolo */
+    heroMv.cameraOrbit = "28deg 76deg auto"; heroMv.jumpCameraToGoal();
+    requestAnimationFrame(() => {
+      heroMv.cameraOrbit = `28deg 76deg ${(heroMv.getCameraOrbit().radius * 1.22).toFixed(3)}m`;
+      heroMv.jumpCameraToGoal();
+      heroMv.classList.remove("swap");
+    });
   });
-  addEventListener("pointerup", () => { drag = false; });
-  stage.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") { hs.ry -= 15; idle = 0; render(); e.preventDefault(); }
-    if (e.key === "ArrowRight") { hs.ry += 15; idle = 0; render(); e.preventDefault(); }
-  });
-  let visible = true;
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
-  (function tick() {
-    if (visible && !drag) {
-      if (Math.abs(vel) > .05) { hs.ry += vel; vel *= .94; render(); }
-      else if (!reduce && ++idle > 120) { hs.ry += .14; render(); }
-    }
-    requestAnimationFrame(tick);
-  })();
   $$(".picker button").forEach(b => b.addEventListener("click", () => {
     const k = +b.dataset.m; if (k === cur) return;
+    cur = k;
     $$(".picker button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    cv.classList.add("swap");
-    setTimeout(() => { cur = k; build(k); render(); cv.classList.remove("swap"); }, 300);
+    heroMv.classList.add("swap");
+    setTimeout(() => {
+      heroMv.setAttribute("src", M[k].src);
+      heroMv.setAttribute("alt", `Modello 3D del forno ${M[k].name}. Trascinalo o usa le frecce per ruotarlo.`);
+      $("#specline").textContent = M[k].label;
+    }, 250);
     track("view_model_3d", { model: M[k].name });
   }));
+
+  /* video di sfondo dell'hero: fermo se l'utente riduce le animazioni o se l'hero non si vede */
+  const hv = $("#heroVideo");
+  if (hv) {
+    if (reduce) { hv.removeAttribute("autoplay"); hv.pause(); }
+    else new IntersectionObserver(es => { es[0].isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
+  }
 
   /* open-door toggle on models */
   $$(".piece .toggle").forEach(b => {
