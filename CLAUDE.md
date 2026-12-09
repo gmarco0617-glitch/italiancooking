@@ -14,8 +14,8 @@ Sito statico senza build: HTML, CSS e JS puri.
 
 - `index.html` – pagina unica. Sezioni: hero con forno 3D, dati, Safe Touch (550° dentro / 33° fuori), costruzione con vista esplosa 3D, collezione, "Sul bancone" (realtà aumentata), calcolatore consumi, galleria foto, citazione Firenze, FAQ, form "prova privata", footer
 - `css/style.css` – stile luxury: nero caldo, avorio, acciaio; titoli in Sora leggero, testo in Manrope; marchio "Italian CooKing" in Impact (con Anton come ripiego); bottoni a pillola dorati con alone
-- `js/view3d.js` – piccolo motore 3D su canvas 2D, ora usato solo dalla vista esplosa: va bene su iPhone, che non mostrava il 3D fatto in CSS. Le facce con foto sono suddivise in griglia (`sub`) perché non si deformino ruotando
-- `js/main.js` – menu, hero 3D (`<model-viewer id="heroMv">` con i GLB veri, camera allontanata del 22% dopo il caricamento perché non copra il titolo), video di sfondo dell'hero (fermo con riduzione animazioni o fuori schermo), vista esplosa (9 parti con numeri cliccabili, zoom e scheda descrittiva), collezione, calcolatore, galleria, form, cookie e GA4, braci nell'hero, realtà aumentata
+- `js/esploso.js` (modulo) – vista esplosa con three.js r170 (import map in fondo a `index.html`, caricato solo quando la sezione si avvicina): carica `models/esploso-homeking.glb`, 10 voci (cappa, filtro, cielo, camera, pietra, platea, sportello, comandi, ventola, scocca) con numeri cliccabili, zoom e scheda. Il GLB ha un nodo per pezzo chiamato `ex_<voce>_<dx>_<dy>_<dz>_<pezzo>` (spostamento in mm; niente `:` o `.` perché GLTFLoader li toglie). Si rigenera con `node explode-prep.mjs` in `italiancooking-sorgenti` e poi `gltf-transform optimize explode-raw.glb … --flatten false --join true --join-named false --palette false --instance false --simplify false --compress draco`. La pietra è ricolorata in JS (nel CAD ha un materiale generico chiaro). Se WebGL manca: foto `img/homeking-aperto.webp`
+- `js/main.js` – menu, hero 3D (`<model-viewer id="heroMv">` con i GLB veri, camera allontanata del 22% dopo il caricamento perché non copra il titolo), video di sfondo dell'hero (fermo con riduzione animazioni o fuori schermo), collezione, calcolatore, galleria, form, cookie e GA4, braci nell'hero, realtà aumentata
 - `models/*.glb` (web e Android) e `models/*.usdz` (iPhone Quick Look): i modelli CAD veri di Antonio (WhatsApp, 7/12/2026), in metri, Y in alto. GLB compressi con `gltf-transform optimize --compress draco --texture-compress webp --texture-size 1024 --simplify false --instance false` (con `--instance` model-viewer inquadra male; meshopt non va perché model-viewer 3.5 non carica il decoder). USDZ fatti con `USDZExporter` di three.js dai GLB originali dopo dedup, weld, simplify 0.5 e texture a 1024. Sorgenti e script in `~/Developer/italiancooking-sorgenti` (non nel repo)
 - `video/hero-laboratorio.mp4` – video del laboratorio girato a WhatsApp (832×464, 0–63 s, senza audio, 3,5 MB), poster `img/hero-video-poster.webp`; va sostituito con l'originale in alta qualità appena arriva
 - `_headers` (Netlify) e `vercel.json` – content-type corretti per `.glb` e `.usdz`
@@ -34,7 +34,7 @@ Includere sempre: privacy, termini, CTA chiara, FAQ, robots.txt, sitemap.xml, 40
 
 ## Da fare
 
-- Rifare la vista esplosa con i pezzi veri dei file CAD (ora usa ancora le scatole di `view3d.js`)
+- Far confermare ad Antonio a cosa serve la ventola (scheda 9 della vista esplosa: per ora il testo dice solo dov'è e cita il termostato di sicurezza) e che il filtro a carboni sia la striscia nel portafiltro
 - Provare la realtà aumentata su un iPhone vero (USDZ generati, non ancora testati su dispositivo)
 - Video dell'hero in alta qualità: chiedere ad Antonio l'originale (come documento o dal Drive del fotografo); altri video nella galleria
 - Modello "HA" (35 cm, con e senza cappa, display digitale): file in `italiancooking-sorgenti/web/ha-*.glb`, chiedere ad Antonio cos'è e se va in collezione

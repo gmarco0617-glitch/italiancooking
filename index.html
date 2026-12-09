@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@200..600&family=Manrope:wght@400;500;600&display=swap">
-<link rel="preload" as="image" href="img/front-2.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-video-poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -137,24 +137,25 @@
         <h2 id="cos-t">Piccolo fuori, <i>grande dentro.</i></h2>
       </div>
       <div class="explode" id="explode">
-        <div class="ex-stage" id="exStage" tabindex="0" role="img" aria-label="Vista esplosa 3D del forno HomeKing: le parti si separano per mostrare come è composto. Trascina per ruotare.">
+        <div class="ex-stage" id="exStage" tabindex="0" role="img" aria-label="Vista esplosa 3D del forno HomeKing, ricostruita dal progetto CAD: i pezzi veri si separano per mostrare come è fatto. Trascina o usa le frecce per ruotarlo.">
           <canvas id="exCanvas" class="cv3d"></canvas>
           <div class="ex-card" id="exCard" role="dialog" aria-live="polite" aria-labelledby="exCardT" hidden>
             <div class="ex-card-top"><i id="exCardN">1</i><h3 id="exCardT">Cappa di aspirazione</h3><button type="button" class="ex-x" id="exClose" aria-label="Chiudi la descrizione">×</button></div>
             <p id="exCardD"></p>
-            <div class="ex-card-nav"><button type="button" id="exPrev" aria-label="Pezzo precedente">←</button><span id="exCardC">1 / 9</span><button type="button" id="exNext" aria-label="Pezzo successivo">→</button></div>
+            <div class="ex-card-nav"><button type="button" id="exPrev" aria-label="Pezzo precedente">←</button><span id="exCardC">1 / 10</span><button type="button" id="exNext" aria-label="Pezzo successivo">→</button></div>
           </div>
         </div>
         <div class="ex-side">
           <ol class="ex-list" id="exList">
-            <li data-part="cappa"><b>Cappa di aspirazione</b><span>Aspira fumi e vapori sopra lo sportello</span></li>
+            <li data-part="cappa"><b>Cappa di aspirazione</b><span>Portafiltro sopra lo sportello, per fumi e vapori</span></li>
             <li data-part="filtro"><b>Filtro a carboni attivi</b><span>Trattiene fumi e odori: niente canna fumaria</span></li>
-            <li data-part="cielo"><b>Resistenza cielo</b><span>Scalda dall'alto, con il suo display</span></li>
-            <li data-part="camera"><b>Camera di cottura</b><span>41 × 36 cm, alta 11, come un forno a cupola</span></li>
+            <li data-part="cielo"><b>Resistenza cielo</b><span>Scalda dall'alto, con termocoppia e display</span></li>
+            <li data-part="camera"><b>Camera di cottura</b><span>41 × 36 cm, alta 11, con lampada interna</span></li>
             <li data-part="pietra"><b>Pietra refrattaria</b><span>Accumula calore per una base croccante</span></li>
             <li data-part="platea"><b>Resistenza platea</b><span>Scalda la pietra dal basso, regolabile a parte</span></li>
-            <li data-part="sportello"><b>Sportello con vetro</b><span>Per controllare la cottura senza aprire</span></li>
+            <li data-part="sportello"><b>Sportello con tre vetri</b><span>Vetro esterno e due vetri ceramici</span></li>
             <li data-part="comandi"><b>Pannello comandi</b><span>Due display: cielo e platea fino a 550 °C</span></li>
+            <li data-part="ventola"><b>Motore, ventola e termostato</b><span>Dietro la camera, con il termostato di sicurezza</span></li>
             <li data-part="scocca"><b>Scocca Safe Touch</b><span>Acciaio inox: fuori resta freddo al tatto</span></li>
           </ol>
           <div class="ex-ctl">
@@ -163,7 +164,7 @@
             <span aria-hidden="true">Esploso</span>
           </div>
           <button class="btn btn-ghost" type="button" id="exPlay">Riproduci l'apertura</button>
-          <p class="ex-note">Tocca un numero per ingrandire il pezzo. Vista illustrativa e semplificata, ricostruita dalle schede del forno.</p>
+          <p class="ex-note">Tocca un numero per ingrandire il pezzo. Sono i pezzi veri del forno HomeKing, presi dal progetto CAD di Italian CooKing.</p>
         </div>
       </div>
       <div class="list">
@@ -371,8 +372,9 @@
   <div class="acts"><button class="btn btn-ghost" id="ck-no">Rifiuta</button><button class="btn btn-ghost" id="ck-set">Personalizza</button><button class="btn btn-ink" id="ck-yes">Accetta</button></div>
 </div>
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
-<script src="js/view3d.js" defer></script>
+<script type="module" src="js/esploso.js"></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
