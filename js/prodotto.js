@@ -11,7 +11,7 @@
     menu.setAttribute("aria-expanded", o);
     menu.setAttribute("aria-label", o ? "Chiudi il menu" : "Apri il menu");
   });
-  nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+  nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
 
   /* cookie consent + GA4 (stessa chiave della home: la scelta vale per tutto il sito) */
   const GA_ID = "G-XXXXXXXXXX";

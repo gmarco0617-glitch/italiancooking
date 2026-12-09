@@ -56,7 +56,15 @@
     <nav class="nav" id="nav" aria-label="Navigazione principale">
       <a href="#calore">Il calore</a>
       <a href="#costruzione">Costruzione</a>
-      <a href="#collezione">Collezione</a>
+      <div class="drop">
+        <button type="button" class="drop-btn" aria-expanded="false" aria-controls="dropCol">Collezione<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="drop-panel" id="dropCol">
+          <a href="homeking.html"><span class="drop-img"><img src="img/mini/homeking.webp" width="297" height="176" alt="" loading="lazy"></span><span class="drop-txt"><b>HomeKing</b><small>1 camera · 59 × 48 × 30 cm</small></span></a>
+          <a href="powerking.html"><span class="drop-img"><img src="img/mini/powerking.webp" width="202" height="176" alt="" loading="lazy"></span><span class="drop-txt"><b>PowerKing</b><small>2 camere · 59 × 48 × 53 cm</small></span></a>
+          <a href="powerking-max.html"><span class="drop-img"><img src="img/mini/powerking-max.webp" width="154" height="176" alt="" loading="lazy"></span><span class="drop-txt"><b>PowerKing MAX</b><small>3 camere · 59 × 48 × 76 cm</small></span></a>
+          <a class="drop-all" href="#collezione">Confronta i tre modelli</a>
+        </div>
+      </div>
       <a href="#bancone">Sul bancone</a>
       <a href="#consumi">Consumi</a>
       <a href="#faq">Domande</a>
@@ -187,11 +195,12 @@
       </div>
       <div class="collection">
         <article class="piece">
-          <div class="pic">
+          <a class="pic" href="homeking.html" aria-label="Scheda completa del HomeKing">
             <img class="closed" src="img/homeking.webp" width="1296" height="768" loading="lazy" alt="Forno HomeKing a una camera">
             <img class="open" src="img/homeking-aperto.webp" width="1008" height="691" loading="lazy" alt="HomeKing con lo sportello aperto e la camera illuminata">
-          </div>
-          <h3>HomeKing</h3>
+          <span class="pic-cta" aria-hidden="true">Vedi la scheda</span>
+          </a>
+          <h3><a href="homeking.html">HomeKing</a></h3>
           <p class="n">Una camera</p>
           <dl><dt>Misure</dt><dd>59 × 48 × 30 cm</dd><dt>Camera</dt><dd>41 × 36 × 11 cm</dd><dt>Assorbimento max</dt><dd>2,8 kW</dd></dl>
           <p>Per il bar o la gastronomia che vuole aggiungere pizza, focaccia e schiacciate al menù.</p>
@@ -199,10 +208,11 @@
           <div class="row"><button class="toggle" type="button" aria-pressed="false">Apri</button><a class="btn btn-ghost" href="#prova" data-model="HomeKing (1 camera)">Prova HomeKing</a></div>
         </article>
         <article class="piece">
-          <div class="pic">
+          <a class="pic" href="powerking.html" aria-label="Scheda completa del PowerKing">
             <img class="closed" src="img/powerking.webp" width="811" height="709" loading="lazy" alt="Forno PowerKing a due camere">
-          </div>
-          <h3>PowerKing</h3>
+          <span class="pic-cta" aria-hidden="true">Vedi la scheda</span>
+          </a>
+          <h3><a href="powerking.html">PowerKing</a></h3>
           <p class="n">Due camere</p>
           <dl><dt>Misure</dt><dd>59 × 48 × 53 cm</dd><dt>Camere</dt><dd>2 × 41 × 36 × 11 cm</dd><dt>Assorbimento max</dt><dd>3,3 kW</dd></dl>
           <p>Per la pizza al taglio e per chi fa pizza e prodotti da forno nello stesso servizio.</p>
@@ -210,11 +220,12 @@
           <div class="row"><a class="btn btn-ivory" href="#prova" data-model="PowerKing (2 camere)">Prova PowerKing</a></div>
         </article>
         <article class="piece">
-          <div class="pic">
+          <a class="pic" href="powerking-max.html" aria-label="Scheda completa del PowerKing MAX">
             <img class="closed" src="img/powerking-max.webp" width="647" height="740" loading="lazy" alt="Forno PowerKing MAX a tre camere">
             <img class="open" src="img/powerking-max-aperto.webp" width="582" height="735" loading="lazy" alt="PowerKing MAX con i tre sportelli aperti">
-          </div>
-          <h3>PowerKing MAX</h3>
+          <span class="pic-cta" aria-hidden="true">Vedi la scheda</span>
+          </a>
+          <h3><a href="powerking-max.html">PowerKing MAX</a></h3>
           <p class="n">Tre camere</p>
           <dl><dt>Misure</dt><dd>59 × 48 × 76 cm</dd><dt>Camere</dt><dd>3 × 41 × 36 × 11 cm</dd><dt>Assorbimento max</dt><dd>4,95 kW</dd></dl>
           <p>Per pizzerie, panifici e catering che lavorano a ciclo continuo.</p>
@@ -380,5 +391,6 @@
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script type="module" src="js/esploso.js"></script>
 <script src="js/main.js" defer></script>
+<script src="js/menu.js" defer></script>
 </body>
 </html>
