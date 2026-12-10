@@ -70,7 +70,7 @@
       }
       msg.textContent = ios ? "Apri il sito con Safari: la prova sul bancone su iPhone si apre da lì, non dalle app che hanno un browser interno."
         : phone ? "Il tuo telefono non supporta la realtà aumentata dal browser. Prova con Chrome aggiornato o con l'app Google."
-        : "Apri questa pagina dal telefono: il forno si appoggia sul tuo bancone in grandezza reale. Qui puoi ruotarlo con il mouse.";
+        : "Inquadra il codice QR qui sotto con il telefono: il forno si appoggia sul tuo bancone in grandezza reale. Qui puoi ruotarlo con il mouse.";
       msg.hidden = false;
     });
   }

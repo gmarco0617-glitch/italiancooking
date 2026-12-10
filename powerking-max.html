@@ -253,13 +253,14 @@
             <a class="btn btn-ghost" href="#scheda">Scheda tecnica</a>
           </div>
         </div>
-        <div class="pp-view">
+        <div class="pp-view" id="prova-ar">
           <model-viewer id="mv" src="models/powerking-max.glb" ios-src="models/powerking-max.usdz" alt="Modello 3D del forno PowerKing MAX, in scala reale. Trascinalo per ruotarlo." ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-controls disable-zoom disable-pan touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg" camera-orbit="28deg 76deg auto" max-camera-orbit="auto 92deg 10m" shadow-intensity="1.1" shadow-softness=".9" exposure="1" environment-image="neutral" tone-mapping="commerce" interaction-prompt="none" loading="eager">
             <span slot="ar-button" hidden></span><div slot="progress-bar"></div>
             <img slot="poster" class="mv-poster" src="img/powerking-max.webp" width="647" height="740" alt="">
           </model-viewer>
           <button class="btn btn-ghost ar-btn" type="button" id="arBtn">Vedilo sul tuo bancone</button>
           <p class="ar-desk" id="arDesk" role="status" hidden></p>
+          <div class="ar-qr" id="arQr" data-model="powerking-max" data-hash="prova-ar" hidden><div class="ar-qr-code" aria-hidden="true"></div><div class="ar-qr-txt"><b>Inquadra con il telefono</b><span>Si apre la prova sul bancone del <em id="arQrName">PowerKing MAX</em>, in grandezza reale.</span></div></div>
         </div>
       </div>
     </div>
@@ -400,5 +401,6 @@
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script src="js/prodotto.js" defer></script>
 <script src="js/menu.js" defer></script>
+<script src="js/ar-qr.js" defer></script>
 </body>
 </html>

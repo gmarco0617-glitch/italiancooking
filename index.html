@@ -247,7 +247,7 @@
           <button type="button" data-src="models/powerking-max.glb" data-ios="models/powerking-max.usdz" data-poster="img/powerking-max.webp" data-name="PowerKing MAX" aria-pressed="false"><b>MAX</b>76 cm</button>
         </div>
         <ol class="ar-steps">
-          <li><span>Apri questa pagina dal telefono.</span></li>
+          <li><span>Inquadra il codice QR con il telefono, oppure apri questa pagina da lì.</span></li>
           <li><span>Tocca <b>Vedilo sul tuo bancone</b>.</span></li>
           <li><span>Inquadra il piano: il forno si appoggia in scala 1:1, 59 × 48 cm.</span></li>
           <li><span>Per rimetterlo a posto: su iPhone tocca <b>Oggetto</b> in alto e poi di nuovo <b>AR</b>, il forno si riappoggia davanti a te; due tocchi veloci sul forno lo riportano alla misura reale. Su Android chiudi con la X e tocca di nuovo il pulsante.</span></li>
@@ -260,6 +260,7 @@
         </model-viewer>
         <button class="btn btn-ivory ar-btn" type="button" id="arBtn">Vedilo sul tuo bancone</button>
         <p class="ar-cap" id="arCap">PowerKing · 59 × 48 × 53 cm · scala reale</p>
+        <div class="ar-qr" id="arQr" data-model="powerking" data-hash="bancone" hidden><div class="ar-qr-code" aria-hidden="true"></div><div class="ar-qr-txt"><b>Inquadra con il telefono</b><span>Si apre la prova sul bancone del <em id="arQrName">PowerKing</em>, in grandezza reale.</span></div></div>
         <p class="ar-desk" id="arDesk" role="status" hidden></p>
       </div>
     </div>
@@ -391,5 +392,6 @@
 <script type="module" src="js/esploso.js"></script>
 <script src="js/main.js" defer></script>
 <script src="js/menu.js" defer></script>
+<script src="js/ar-qr.js" defer></script>
 </body>
 </html>

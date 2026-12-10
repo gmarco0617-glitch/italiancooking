@@ -234,6 +234,7 @@
       mv.setAttribute("ios-src", b.dataset.ios);
       mv.setAttribute("alt", `Modello 3D in scala reale del forno ${b.dataset.name}`);
       document.getElementById("arCap").textContent = `${b.dataset.name} · ${dims[b.dataset.name]} · scala reale`;
+      const q = document.getElementById("arQr"); if (q) { q.dataset.model = b.dataset.src.split("/").pop().replace(".glb", ""); document.getElementById("arQrName").textContent = b.dataset.name; q.dispatchEvent(new Event("ar-model")); }
     }));
     const msg = document.getElementById("arDesk");
     const phone = /iPhone|iPad|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
@@ -252,7 +253,7 @@
         ? "In questa anteprima il telefono non può aprire la fotocamera. Sul sito pubblicato il forno si appoggia sul tuo bancone in grandezza reale."
         : ios ? "Apri il sito con Safari: la prova sul bancone su iPhone si apre da lì, non dalle app che hanno un browser interno."
         : phone ? "Il tuo telefono non supporta la realtà aumentata dal browser. Prova con Chrome aggiornato o con l'app Google."
-        : "Apri questa pagina dal telefono: la prova sul bancone funziona con iPhone e Android. Qui puoi ruotarlo e ingrandirlo.";
+        : "Inquadra il codice QR qui sotto con il telefono: la prova sul bancone funziona con iPhone e Android. Qui puoi ruotarlo e ingrandirlo.";
       msg.hidden = false;
     });
     mv.addEventListener("ar-status", e => { if (e.detail.status === "session-started" && window.gtag) gtag("event", "ar_start", { model: mv.getAttribute("src") }); });
