@@ -190,7 +190,6 @@
   $$('a[href="#prova"]').forEach(a => a.addEventListener("click", () => track("cta_click", { label: a.textContent.trim() })));
 }
 
-/* vista esplosa 3D: vedi js/esploso.js */
 
 /* braci che salgono nell'hero */
 {

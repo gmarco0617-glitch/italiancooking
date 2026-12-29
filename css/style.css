@@ -297,52 +297,6 @@ footer a:hover{color:var(--ivory)}
 .gal-nav button{border-radius:50%}
 .price input{border-radius:999px;padding:8px 16px}
 
-/* vista esplosa 3D */
-.explode{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:40px;align-items:center;margin-top:60px;border:1px solid var(--hair);background:radial-gradient(60% 50% at 40% 55%,rgba(255,140,50,.10),transparent 70%),var(--black2);padding:clamp(16px,3vw,40px)}
-.ex-stage{position:relative;overflow:hidden;height:clamp(420px,52vw,640px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.ex-stage:active{cursor:grabbing}
-.ex-scene{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d}
-.part{position:absolute;left:0;top:0;transform-style:preserve-3d;transition:opacity .35s}
-.box{position:absolute;transform-style:preserve-3d}
-.box .fc{position:absolute;left:0;top:0;backface-visibility:visible}
-.ex-scene.focus .part{opacity:.12}
-.ex-scene.focus .part.on{opacity:1}
-.tag{position:absolute;left:0;top:0;transform-style:preserve-3d;pointer-events:none}
-.tag i{display:grid;place-items:center;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:linear-gradient(180deg,#f7d58a,#e3b04b);color:#1a1203;font:700 12px/1 var(--sans);font-style:normal;box-shadow:0 4px 14px rgba(0,0,0,.5);opacity:var(--tagop,0);transition:opacity .3s}
-.ex-list{list-style:none;counter-reset:p;padding:0;margin:0 0 24px;border-top:1px solid var(--hair)}
-.ex-list li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:11px 6px;border-bottom:1px solid var(--hair);cursor:pointer;transition:background .2s}
-.ex-list li::before{content:counter(p);grid-row:1/3;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid rgba(239,233,223,.35);font-size:12px;margin-top:2px}
-.ex-list li b{font-family:var(--serif);font-weight:400;font-size:15.5px}
-.ex-list li span{font-size:13px;color:rgba(239,233,223,.6);line-height:1.45}
-.ex-list li:hover,.ex-list li.on{background:rgba(239,233,223,.05)}
-.ex-list li.on::before{background:linear-gradient(180deg,#f7d58a,#e3b04b);color:#1a1203;border-color:transparent}
-.ex-ctl{display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(239,233,223,.6);margin-bottom:16px}
-.ex-ctl input{flex:1;accent-color:#e3b04b}
-.ex-note{font-size:12px;color:rgba(239,233,223,.45);margin:16px 0 0}
-@media (max-width:1000px){.explode{grid-template-columns:minmax(0,1fr)}.ex-stage{height:clamp(380px,90vw,560px)}}
-.anchor{position:absolute;left:0;top:0;width:1px;height:1px}
-.ex-overlay{position:absolute;inset:0;pointer-events:none;z-index:2}
-.tag2{position:absolute;left:0;top:0;transition:opacity .3s}
-.tag2 i{display:grid;place-items:center;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:linear-gradient(180deg,#f7d58a,#e3b04b);color:#1a1203;font:700 12px/1 var(--sans);font-style:normal;box-shadow:0 4px 14px rgba(0,0,0,.5)}
-.tag2.dim i{opacity:.2}
-.ex-zoom{position:absolute;inset:0;perspective:2000px;perspective-origin:50% 30%;transition:transform .75s cubic-bezier(.2,.7,.2,1)}
-.tag2{pointer-events:auto;cursor:pointer;background:none;border:0;padding:0}
-.tag2 i{transition:transform .2s,box-shadow .2s}
-.tag2:hover i,.tag2:focus-visible i,.tag2.sel i{transform:scale(1.18);box-shadow:0 0 0 6px rgba(227,176,75,.25),0 4px 14px rgba(0,0,0,.5)}
-.tag2.sel i{background:#fff}
-.ex-card{position:absolute;left:16px;bottom:16px;z-index:5;width:min(340px,calc(100% - 32px));background:rgba(15,14,13,.86);backdrop-filter:blur(10px);border:1px solid rgba(227,176,75,.35);padding:18px 18px 14px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:cardIn .35s ease}
-@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.ex-card[hidden]{display:none}
-.ex-card-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.ex-card-top i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#f7d58a,#e3b04b);color:#1a1203;font:700 13px var(--sans);font-style:normal}
-.ex-card h3{font-size:19px;font-weight:400;flex:1}
-.ex-x{background:none;border:0;color:rgba(239,233,223,.7);font-size:26px;line-height:1;width:44px;height:44px;margin:-8px -10px -8px 0;cursor:pointer}
-.ex-x:hover{color:var(--ivory)}
-.ex-card p{font-size:14px;line-height:1.6;color:rgba(239,233,223,.78);margin:0 0 12px}
-.ex-card-nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--hair);padding-top:10px;font-size:12.5px;color:rgba(239,233,223,.55)}
-.ex-card-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);background:transparent;color:var(--ivory);cursor:pointer}
-.ex-card-nav button:hover{border-color:rgba(227,176,75,.6)}
-@media (max-width:600px){.ex-card{left:8px;right:8px;bottom:8px;width:auto;padding:12px 14px 10px}.ex-card h3{font-size:16px}.ex-card p{font-size:13px;line-height:1.5;margin-bottom:8px}.ex-card-nav{padding-top:6px}.ex-card-nav button{width:36px;height:36px}}
 .cv3d{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .3s}
 .cv3d.swap{opacity:0}
 /* forno 3D vero nell'hero (file CAD del cliente) */
@@ -394,10 +348,6 @@ model-viewer::part(default-progress-bar){height:2px}
 @media (max-width:1000px){.ar-grid{grid-template-columns:minmax(0,1fr)}.ar-view{order:-1}}
 @media (max-width:600px){.ar-picker{display:flex}}
 .ar-desk{border-left:2px solid #e3b04b;padding:10px 14px;background:rgba(227,176,75,.07);color:rgba(239,233,223,.8)}
-
-/* vista esplosa: se WebGL non c'è, foto del forno aperto */
-.ex-stage.ex-fail{background:url(../img/homeking-aperto.webp) center/contain no-repeat}
-.ex-stage.ex-fail .ex-overlay{display:none}
 
 /* titolo dell'hero: 550 °C in cifre (richiesta di Antonio, 9/12/2026) */
 .h1-num{display:block;font-size:1.75em;font-weight:200;letter-spacing:-.045em;line-height:.95;margin-bottom:.08em;font-variant-numeric:lining-nums}
@@ -511,7 +461,6 @@ model-viewer::part(default-progress-bar){height:2px}
 /* immagine del forno mostrata finché il 3D non è pronto */
 .mv-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14% 16% 16%;filter:drop-shadow(0 26px 22px rgba(0,0,0,.55));pointer-events:none}
 .hero-mv .mv-poster{padding:18% 21% 22%}
-.ex-stage:not(.ex-ready):not(.ex-fail){background:url(../img/esploso-anteprima.webp) center/contain no-repeat}
 
 /* hero: tutto dentro lo schermo anche sui portatili (finestre basse) */
 @media (min-width:1001px){
